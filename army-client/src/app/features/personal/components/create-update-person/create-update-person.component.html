@@ -1,0 +1,184 @@
+<div class="create-update-person-container">
+  <p-toast></p-toast>
+  
+  <p-card [header]="pageTitle" styleClass="person-form-card">
+    <form #personForm="ngForm" (ngSubmit)="onSubmit()" class="person-form" [class.form-loading]="(loading$ | async) || false">
+      <div class="form-grid">
+        <!-- First Name -->
+        <div class="form-field">
+          <label for="firstName" class="form-label">First Name *</label>
+          <input 
+            type="text" 
+            id="firstName"
+            name="firstName"
+            pInputText 
+            [(ngModel)]="person.firstName"
+            required
+            #firstName="ngModel"
+            class="form-control"
+            [disabled]="(loading$ | async) || false"
+            placeholder="Enter first name" />
+          <small *ngIf="firstName.invalid && firstName.touched" class="p-error">
+            First name is required
+          </small>
+        </div>
+
+        <!-- Last Name -->
+        <div class="form-field">
+          <label for="lastName" class="form-label">Last Name *</label>
+          <input 
+            type="text" 
+            id="lastName"
+            name="lastName"
+            pInputText 
+            [(ngModel)]="person.lastName"
+            required
+            #lastName="ngModel"
+            class="form-control"
+            [disabled]="(loading$ | async) || false"
+            placeholder="Enter last name" />
+          <small *ngIf="lastName.invalid && lastName.touched" class="p-error">
+            Last name is required
+          </small>
+        </div>
+
+        <!-- Rank -->
+        <div class="form-field">
+          <label for="rank" class="form-label">Rank *</label>
+          <p-dropdown 
+            id="rank"
+            name="rank"
+            [options]="rankOptions" 
+            [(ngModel)]="person.rank"
+            optionLabel="label" 
+            optionValue="value"
+            placeholder="Select rank"
+            [required]="true"
+            #rank="ngModel"
+            [disabled]="(loading$ | async) || false"
+            styleClass="form-control">
+          </p-dropdown>
+          <small *ngIf="rank.invalid && rank.touched" class="p-error">
+            Rank is required
+          </small>
+        </div>
+
+        <!-- Unit -->
+        <div class="form-field">
+          <label for="unit" class="form-label">Unit *</label>
+          <input 
+            type="text" 
+            id="unit"
+            name="unit"
+            pInputText 
+            [(ngModel)]="person.unit"
+            required
+            #unit="ngModel"
+            class="form-control"
+            [disabled]="(loading$ | async) || false"
+            placeholder="Enter unit" />
+          <small *ngIf="unit.invalid && unit.touched" class="p-error">
+            Unit is required
+          </small>
+        </div>
+
+        <!-- Email -->
+        <div class="form-field">
+          <label for="email" class="form-label">Email *</label>
+          <input 
+            type="email" 
+            id="email"
+            name="email"
+            pInputText 
+            [(ngModel)]="person.email"
+            required
+            email
+            #email="ngModel"
+            class="form-control"
+            [disabled]="(loading$ | async) || false"
+            placeholder="Enter email address" />
+          <small *ngIf="email.invalid && email.touched" class="p-error">
+            <span *ngIf="email.errors?.['required']">Email is required</span>
+            <span *ngIf="email.errors?.['email']">Enter a valid email address</span>
+          </small>
+        </div>
+
+        <!-- Phone Number -->
+        <div class="form-field">
+          <label for="phoneNumber" class="form-label">Phone Number</label>
+          <input 
+            type="tel" 
+            id="phoneNumber"
+            name="phoneNumber"
+            pInputText 
+            [(ngModel)]="person.phoneNumber"
+            class="form-control"
+            [disabled]="(loading$ | async) || false"
+            placeholder="Enter phone number" />
+        </div>
+
+        <!-- Date of Birth -->
+        <div class="form-field">
+          <label for="dateOfBirth" class="form-label">Date of Birth *</label>
+          <p-calendar 
+            id="dateOfBirth"
+            name="dateOfBirth"
+            [(ngModel)]="person.dateOfBirth"
+            dateFormat="mm/dd/yy"
+            [showIcon]="true"
+            [required]="true"
+            #dateOfBirth="ngModel"
+            styleClass="form-control"
+            [disabled]="(loading$ | async) || false"
+            placeholder="Select date of birth">
+          </p-calendar>
+          <small *ngIf="dateOfBirth.invalid && dateOfBirth.touched" class="p-error">
+            Date of birth is required
+          </small>
+        </div>
+
+        <!-- Enlistment Date -->
+        <div class="form-field">
+          <label for="enlistmentDate" class="form-label">Enlistment Date *</label>
+          <p-calendar 
+            id="enlistmentDate"
+            name="enlistmentDate"
+            [(ngModel)]="person.enlistmentDate"
+            dateFormat="mm/dd/yy"
+            [showIcon]="true"
+            [required]="true"
+            #enlistmentDate="ngModel"
+            styleClass="form-control"
+            [disabled]="(loading$ | async) || false"
+            placeholder="Select enlistment date">
+          </p-calendar>
+          <small *ngIf="enlistmentDate.invalid && enlistmentDate.touched" class="p-error">
+            Enlistment date is required
+          </small>
+        </div>
+      </div>
+
+      <!-- Form Actions -->
+      <div class="form-actions">
+        <p-button 
+          type="button"
+          label="Cancel" 
+          severity="secondary"
+          icon="pi pi-times"
+          [disabled]="(loading$ | async) || false"
+          (click)="onCancel()"
+          styleClass="mr-2">
+        </p-button>
+        
+        <p-button 
+          type="submit"
+          [label]="submitButtonLabel" 
+          severity="success"
+          icon="pi pi-check"
+          [loading]="(loading$ | async) || false"
+          [disabled]="!personForm.valid || ((loading$ | async) || false)">
+        </p-button>
+      </div>
+    </form>
+  </p-card>
+</div>
